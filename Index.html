@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramesh Electric Works</title>
+
+<style>
+:root{
+  --neon:#00ff9f;
+  --bg:#0a0a0a;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:var(--bg);color:var(--neon);overflow-x:hidden}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+}
+.loader-ring{
+  width:80px;height:80px;border:4px solid #033; border-top:4px solid var(--neon);
+  border-radius:50%; animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* HEADER */
+header{
+  background:#000;text-align:center;padding:18px;border-bottom:2px solid var(--neon);
+  box-shadow:0 0 20px var(--neon);
+}
+header h1{font-size:32px;text-shadow:0 0 15px var(--neon)}
+header p{opacity:.9}
+
+/* SLIDER */
+.slider{position:relative;max-width:100%;height:300px;overflow:hidden}
+.slides{display:flex;transition:transform .6s ease}
+.slide{min-width:100%;height:300px;background-size:cover;background-position:center}
+.slider .caption{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:26px;text-shadow:0 0 20px var(--neon);text-align:center
+}
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);background:#000a;color:var(--neon);
+  border:1px solid var(--neon);padding:8px 12px;cursor:pointer
+}
+.arrow:hover{box-shadow:0 0 12px var(--neon)}
+.prev{left:10px}.next{right:10px}
+.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:#033;cursor:pointer}
+.dot.active{background:var(--neon);box-shadow:0 0 8px var(--neon)}
+
+/* SECTIONS */
+.section{padding:40px 20px}
+.title{text-align:center;margin-bottom:25px;font-size:28px;text-shadow:0 0 10px var(--neon)}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+  background:#111;border:1px solid var(--neon);border-radius:12px;overflow:hidden;
+  transition:.3s;box-shadow:0 0 10px var(--neon)
+}
+.card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 0 25px var(--neon)}
+.card img{width:100%;height:150px;object-fit:cover}
+.card h3{padding:10px;text-align:center}
+
+/* CONTACT */
+.contact{
+  background:#000;text-align:center;padding:30px;border-top:2px solid var(--neon);
+  box-shadow:0 0 20px var(--neon)
+}
+.btn{
+  display:inline-block;margin-top:10px;padding:10px 20px;border:2px solid var(--neon);
+  color:var(--neon);text-decoration:none;transition:.3s
+}
+.btn:hover{background:var(--neon);color:#000;box-shadow:0 0 20px var(--neon)}
+
+/* MAP */
+.map{width:100%;height:300px;border:0}
+
+/* WHATSAPP FLOAT */
+.whatsapp{
+  position:fixed;right:18px;bottom:18px;background:#25D366;color:#000;
+  padding:14px 16px;border-radius:50%;font-size:22px;text-decoration:none;
+  box-shadow:0 0 15px #25D366;z-index:999
+}
+
+/* FOOTER */
+footer{text-align:center;padding:14px;background:#000;border-top:1px solid var(--neon)}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="loader-ring"></div></div>
+
+<header>
+  <h1>⚡ Ramesh Electric Works</h1>
+  <p>Aapka Vishwas, Hamari Jimmedari</p>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+  <div class="slides" id="slides">
+    <div class="slide" style="background-image:url('hshhss.png')"></div>
+    <div class="slide" style="background-image:url('kkskks.jpg')"></div>
+    <div class="slide" style="background-image:url('ellel.jpg')"></div>
+  </div>
+  <div class="caption">⚡ All Electrical Repair & Services ⚡</div>
+  <div class="arrow prev" onclick="move(-1)">❮</div>
+  <div class="arrow next" onclick="move(1)">❯</div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="section">
+  <h2 class="title">🔧 Our Services</h2>
+  <div class="cards">
+    <div class="card"><img src="ellel.jpg"><h3>Electric Repair</h3></div>
+    <div class="card"><img src="kkskks.jpg"><h3>Motor Winding</h3></div>
+    <div class="card"><img src="logo.png"><h3>Fan / Light Service</h3></div>
+    <div class="card"><img src="hshhss.png"><h3>All Equipment Repair</h3></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="title">⭐ Why Choose Us</h2>
+  <p style="text-align:center;font-size:18px;">
+    ✔ Anubhavi Karigar | ✔ Sahi Daam | ✔ Tez Seva | ✔ Best Quality
+  </p>
+</div>
+
+<div class="contact">
+  <h2>📞 Contact Now</h2>
+  <p>8400282969 , 9005495207</p>
+  <p>📍 Village-Dhamiyanpur, Post-Tera Rabbu, Kannauj</p>
+  <a class="btn" href="tel:8400282969">Call Now</a>
+</div>
+
+<!-- MAP (replace embed link if needed) -->
+<iframe class="map"
+src="https://maps.google.com/maps?q=Kannauj&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+<!-- WHATSAPP (replace number: 91 + number) -->
+<a class="whatsapp" href="https://wa.me/918400282969" target="_blank">💬</a>
+
+<footer>© 2026 Ramesh Electric Works</footer>
+
+<script>
+/* LOADER */
+window.addEventListener('load', ()=> {
+  setTimeout(()=> document.getElementById('loader').style.display='none', 800);
+});
+
+/* SLIDER */
+let index=0;
+const slides=document.getElementById('slides');
+const total=slides.children.length;
+const dotsC=document.getElementById('dots');
+
+for(let i=0;i<total;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>go(i);
+  dotsC.appendChild(d);
+}
+
+function update(){
+  slides.style.transform=`translateX(-${index*100}%)`;
+  [...dotsC.children].forEach((d,i)=>d.classList.toggle('active',i===index));
+}
+
+function move(dir){
+  index=(index+dir+total)%total; update();
+}
+function go(i){ index=i; update(); }
+
+setInterval(()=>move(1),3000);
+</script>
+
+</body>
+</html>
